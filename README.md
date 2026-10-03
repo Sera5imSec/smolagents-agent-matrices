@@ -1,4 +1,5 @@
 # smolagents — layered Agent security matrices
+🧩 Seventeen source-derived matrices covering the full local smolagents agent path: task → model → tool → executor → state → result.
 
 This repository is a compact, matrix-only record of a local audit of
 `huggingface/smolagents` v1.26.0. It is prepared locally for a private
