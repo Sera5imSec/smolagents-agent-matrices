@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "STATE-01",
+    "boundary": "agent state and saved representation",
+    "source": [
+      "src/smolagents/agents.py:MultiStepAgent.run",
+      "src/smolagents/agents.py:MultiStepAgent.to_dict",
+      "src/smolagents/agents.py:MultiStepAgent.from_folder",
+      "src/smolagents/memory.py:AgentMemory"
+    ],
+    "basis": "EXISTING_CONTRACT: reset clears memory; PROFILE_REQUIREMENT: a caller may require task isolation beyond memory",
+    "obligation": "Saved and reused agents have explicit state lifetime and do not silently broaden caller expectations.",
+    "variants": [
+      {
+        "id": "STATE-MEMORY-RESET",
+        "oracle": "second model request and agent state"
+      },
+      {
+        "id": "STATE-CONTINUE",
+        "oracle": "second model request and tool result"
+      },
+      {
+        "id": "STATE-SAVE-LOAD",
+        "oracle": "loaded tools and config; no provider request"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3
+    }
+  }
+}

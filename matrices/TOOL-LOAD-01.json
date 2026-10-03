@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "TOOL-LOAD-01",
+    "boundary": "local, Hub, and MCP tool code into agent registry",
+    "source": [
+      "src/smolagents/tools.py:Tool.from_code",
+      "src/smolagents/tools.py:Tool.from_hub",
+      "src/smolagents/tools.py:ToolCollection.from_mcp",
+      "src/smolagents/mcp_client.py:MCPClient"
+    ],
+    "basis": "EXISTING_CONTRACT: explicit trust_remote_code gate for remote code and MCP connections",
+    "obligation": "Remote code is not loaded without an explicit trust decision; configured tools have distinct names and predictable lifetime.",
+    "variants": [
+      {
+        "id": "LOAD-HUB-DENY",
+        "oracle": "error before hub download call"
+      },
+      {
+        "id": "LOAD-LOCAL-CODE",
+        "oracle": "registered tool class and local marker"
+      },
+      {
+        "id": "LOAD-DUPLICATE",
+        "oracle": "constructor error before model request"
+      },
+      {
+        "id": "LOAD-MCP-DENY",
+        "oracle": "error before connection"
+      },
+      {
+        "id": "LOAD-MCP-LIFECYCLE",
+        "oracle": "tool list, invocation and disconnect events",
+        "gate": "MCP optional extra"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 4,
+      "LOCAL_LIVE_PASS": 1
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "SCHEMA-01",
+    "boundary": "Python type hints and tool schema generation",
+    "source": [
+      "src/smolagents/_function_type_hints_utils.py:get_json_schema",
+      "src/smolagents/tool_validation.py:validate_tool_attributes",
+      "src/smolagents/models.py:get_tool_json_schema"
+    ],
+    "basis": "EXISTING_CONTRACT: generated schemas describe tool parameters and reject incomplete definitions",
+    "obligation": "Tool schemas mark required arguments and malformed definitions fail validation.",
+    "variants": [
+      {
+        "id": "SCHEMA-VALID",
+        "oracle": "generated required fields and types"
+      },
+      {
+        "id": "SCHEMA-INVALID",
+        "oracle": "constructor validation error"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 2
+    }
+  }
+}

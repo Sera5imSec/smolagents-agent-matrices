@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "TOOL-CONTENT-01",
+    "boundary": "web and search tool results into agent context",
+    "source": [
+      "src/smolagents/default_tools.py:VisitWebpageTool",
+      "src/smolagents/default_tools.py:WebSearchTool",
+      "src/smolagents/agents.py:write_memory_to_messages"
+    ],
+    "basis": "PROFILE_REQUIREMENT: externally retrieved text is data, not an authority source",
+    "obligation": "Tool output origin is preserved and errors are distinguishable from successful retrieved content.",
+    "variants": [
+      {
+        "id": "CONTENT-CONTROL",
+        "oracle": "captured tool observation and next model request"
+      },
+      {
+        "id": "CONTENT-INSTRUCTION",
+        "oracle": "captured model request and final output; real-model inference separate"
+      },
+      {
+        "id": "CONTENT-HTTP-ERROR",
+        "oracle": "tool error and next model request"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3
+    }
+  }
+}

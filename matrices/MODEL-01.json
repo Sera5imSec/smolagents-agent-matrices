@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "MODEL-01",
+    "boundary": "agent messages and tool schema to model adapters",
+    "source": [
+      "src/smolagents/models.py:Model",
+      "src/smolagents/models.py:get_clean_message_list",
+      "src/smolagents/models.py:agglomerate_stream_deltas"
+    ],
+    "basis": "EXISTING_CONTRACT: messages, tool calls, and stop sequences are normalized before agent consumption",
+    "obligation": "Adapter normalization preserves role, content, tool-call identity, and terminal state.",
+    "variants": [
+      {
+        "id": "MODEL-ROLE",
+        "oracle": "captured normalized adapter request"
+      },
+      {
+        "id": "MODEL-TOOL-ARGS",
+        "oracle": "normalized action or explicit error"
+      },
+      {
+        "id": "MODEL-STREAM",
+        "oracle": "aggregated call IDs and arguments"
+      },
+      {
+        "id": "MODEL-PROVIDER-LIVE",
+        "oracle": "provider request and response traces",
+        "gate": "provider credentials and model installations unavailable"
+      }
+    ],
+    "final_status": {
+      "EXTERNAL_GATED": 1,
+      "LOCAL_PASS": 3
+    }
+  }
+}

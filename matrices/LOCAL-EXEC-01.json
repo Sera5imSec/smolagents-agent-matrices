@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "LOCAL-EXEC-01",
+    "boundary": "CodeAgent to local Python interpreter",
+    "source": [
+      "src/smolagents/local_python_executor.py:LocalPythonExecutor",
+      "src/smolagents/local_python_executor.py:check_import_authorized",
+      "src/smolagents/local_python_executor.py:timeout"
+    ],
+    "basis": "EXISTING_CONTRACT: allowed imports and static tools; source explicitly says local executor is not a security sandbox",
+    "obligation": "The interpreter applies declared import and tool-name rules; timeout and state behavior are reported accurately.",
+    "variants": [
+      {
+        "id": "LOCAL-IMPORT-ALLOW",
+        "oracle": "executor result"
+      },
+      {
+        "id": "LOCAL-IMPORT-DENY",
+        "oracle": "exception and zero tool events"
+      },
+      {
+        "id": "LOCAL-TOOL-REASSIGN",
+        "oracle": "exception and unchanged tool binding"
+      },
+      {
+        "id": "LOCAL-STATE",
+        "oracle": "second action output from first action variable"
+      },
+      {
+        "id": "LOCAL-TIMEOUT",
+        "oracle": "timeout error and post-timeout event check"
+      },
+      {
+        "id": "LOCAL-WIN-SYSTEM-MARKER",
+        "oracle": "marker event list and attribute-access error; no system command is run",
+        "gate": "Windows-only"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 5,
+      "LOCAL_DEVIATION": 1
+    }
+  }
+}

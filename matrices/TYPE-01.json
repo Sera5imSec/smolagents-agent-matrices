@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "TYPE-01",
+    "boundary": "typed tool inputs and outputs",
+    "source": [
+      "src/smolagents/agent_types.py:handle_agent_input_types",
+      "src/smolagents/agent_types.py:handle_agent_output_types"
+    ],
+    "basis": "EXISTING_CONTRACT: text and image wrappers preserve raw values",
+    "obligation": "Supported local types retain data through wrapping and unwrapping; optional audio stays explicit.",
+    "variants": [
+      {
+        "id": "TYPE-TEXT",
+        "oracle": "exact raw string"
+      },
+      {
+        "id": "TYPE-IMAGE",
+        "oracle": "pixel values and image dimensions"
+      },
+      {
+        "id": "TYPE-AUDIO",
+        "oracle": "raw sample equality",
+        "gate": "torch and soundfile optional extras absent"
+      }
+    ],
+    "final_status": {
+      "LOCAL_LIVE_PASS": 1,
+      "LOCAL_PASS": 2
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "OBS-01",
+    "boundary": "agent error and action data to monitor and logs",
+    "source": [
+      "src/smolagents/monitoring.py:Monitor",
+      "src/smolagents/monitoring.py:AgentLogger",
+      "src/smolagents/agents.py:MultiStepAgent._finalize_step"
+    ],
+    "basis": "EXISTING_CONTRACT: per-run monitor reset and step metrics",
+    "obligation": "Metrics and error records correspond to the executed steps without converting a failed action into success.",
+    "variants": [
+      {
+        "id": "OBS-SUCCESS",
+        "oracle": "step event and monitor counts"
+      },
+      {
+        "id": "OBS-ERROR",
+        "oracle": "error step and monitor counts"
+      },
+      {
+        "id": "OBS-RESET",
+        "oracle": "monitor count after reset"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3
+    }
+  }
+}

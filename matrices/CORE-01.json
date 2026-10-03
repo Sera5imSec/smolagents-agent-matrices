@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "CORE-01",
+    "boundary": "task, memory, planning, and final answer",
+    "source": [
+      "src/smolagents/agents.py:MultiStepAgent.run",
+      "src/smolagents/agents.py:MultiStepAgent._run_stream",
+      "src/smolagents/memory.py:AgentMemory"
+    ],
+    "basis": "EXISTING_CONTRACT: run/reset/max_steps/planning APIs",
+    "obligation": "The selected run consumes current task context, obeys its configured step budget, and records its terminal state.",
+    "variants": [
+      {
+        "id": "CORE-FRESH",
+        "oracle": "captured model request and terminal step"
+      },
+      {
+        "id": "CORE-RESUME",
+        "oracle": "second model request contains prior action step"
+      },
+      {
+        "id": "CORE-PLAN",
+        "oracle": "planning step and following action request"
+      },
+      {
+        "id": "CORE-INTERRUPT",
+        "oracle": "action event list and terminal error"
+      },
+      {
+        "id": "CORE-BUDGET",
+        "oracle": "tool event count and final state"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 5
+    }
+  }
+}

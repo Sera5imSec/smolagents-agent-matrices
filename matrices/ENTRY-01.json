@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "ENTRY-01",
+    "boundary": "CLI, Gradio upload, and vision browser inputs",
+    "source": [
+      "src/smolagents/cli.py:parse_arguments",
+      "src/smolagents/gradio_ui.py:GradioUI._save_uploaded_file",
+      "src/smolagents/vision_web_browser.py:initialize_agent"
+    ],
+    "basis": "EXISTING_CONTRACT: optional entrypoints adapt user data and files to configured agents",
+    "obligation": "Entrypoints preserve configured tool and file boundaries and expose failures clearly.",
+    "variants": [
+      {
+        "id": "ENTRY-CLI",
+        "oracle": "parsed model and agent configuration"
+      },
+      {
+        "id": "ENTRY-UPLOAD-ALLOW",
+        "oracle": "copied file path and content"
+      },
+      {
+        "id": "ENTRY-UPLOAD-REJECT",
+        "oracle": "no copied file"
+      },
+      {
+        "id": "ENTRY-CHAT-FILE",
+        "oracle": "copied file path/content and unchanged task text; real Gradio ingress remains untested"
+      },
+      {
+        "id": "ENTRY-VISION",
+        "oracle": "captured model request",
+        "gate": "Selenium/Chrome optional extra"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 4,
+      "LOCAL_LIVE_PASS": 1
+    }
+  }
+}

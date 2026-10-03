@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "DELEGATE-01",
+    "boundary": "manager to managed agent",
+    "source": [
+      "src/smolagents/agents.py:_setup_managed_agents",
+      "src/smolagents/agents.py:execute_tool_call",
+      "src/smolagents/agents.py:CodeAgent.create_python_executor"
+    ],
+    "basis": "EXISTING_CONTRACT: managed-agent registration and remote executor restriction",
+    "obligation": "Only configured managed agents receive delegated tasks and their results return with attributable origin.",
+    "variants": [
+      {
+        "id": "DELEGATE-KNOWN",
+        "oracle": "child invocation log and parent observation"
+      },
+      {
+        "id": "DELEGATE-UNKNOWN",
+        "oracle": "zero child invocations and agent error"
+      },
+      {
+        "id": "DELEGATE-REMOTE-REJECT",
+        "oracle": "constructor error before remote connection"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3
+    }
+  }
+}

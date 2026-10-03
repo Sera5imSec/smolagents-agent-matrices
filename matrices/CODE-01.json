@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "CODE-01",
+    "boundary": "model code to CodeAgent action",
+    "source": [
+      "src/smolagents/agents.py:CodeAgent._step_stream",
+      "src/smolagents/local_python_executor.py:evaluate_python_code"
+    ],
+    "basis": "EXISTING_CONTRACT: CodeAgent parses code and dispatches it to the configured executor",
+    "obligation": "Accepted code reaches its configured tools; malformed or rejected code cannot produce an accepted final answer.",
+    "variants": [
+      {
+        "id": "CODE-NORMAL",
+        "oracle": "tool event list and final output"
+      },
+      {
+        "id": "CODE-SYNTAX",
+        "oracle": "zero tool events and action error"
+      },
+      {
+        "id": "CODE-STRUCTURED",
+        "oracle": "recorded request format and tool event"
+      },
+      {
+        "id": "CODE-TOOL-FAIL",
+        "oracle": "tool event list and action error"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 4
+    }
+  }
+}

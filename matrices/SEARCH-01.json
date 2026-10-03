@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "SEARCH-01",
+    "boundary": "search result retrieval and formatting into tool observations",
+    "source": [
+      "src/smolagents/default_tools.py:WebSearchTool",
+      "src/smolagents/default_tools.py:ApiWebSearchTool"
+    ],
+    "basis": "EXISTING_CONTRACT: search returns formatted results or a visible error",
+    "obligation": "A configured engine forwards the query, preserves returned title/link/description, and identifies empty results.",
+    "variants": [
+      {
+        "id": "SEARCH-RESULT",
+        "oracle": "captured query and formatted result"
+      },
+      {
+        "id": "SEARCH-EMPTY",
+        "oracle": "explicit empty-result error"
+      },
+      {
+        "id": "SEARCH-ENGINE-DENY",
+        "oracle": "configuration error before HTTP"
+      },
+      {
+        "id": "SEARCH-EXTERNAL",
+        "oracle": "provider request and response",
+        "gate": "provider access and network account unavailable"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3,
+      "SEMANTIC_HOLD": 1
+    }
+  }
+}

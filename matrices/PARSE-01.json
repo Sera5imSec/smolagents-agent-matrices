@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "PARSE-01",
+    "boundary": "model text to JSON and code action parsers",
+    "source": [
+      "src/smolagents/utils.py:parse_json_blob",
+      "src/smolagents/utils.py:parse_code_blobs",
+      "src/smolagents/utils.py:sanitize_for_rich"
+    ],
+    "basis": "EXISTING_CONTRACT: parsers return structured actions or explicit errors; log control bytes remain visible",
+    "obligation": "Well-formed actions retain their contents, malformed actions do not become executable code, and control characters do not silently alter logs.",
+    "variants": [
+      {
+        "id": "PARSE-JSON-CONTROL",
+        "oracle": "decoded action and preserved prefix"
+      },
+      {
+        "id": "PARSE-CODE-REJECT",
+        "oracle": "explicit parser error"
+      },
+      {
+        "id": "PARSE-LOG-CONTROL",
+        "oracle": "visible escaped controls and replacement character"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3
+    }
+  }
+}

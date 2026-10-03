@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "REMOTE-EXEC-01",
+    "boundary": "agent values and code to remote executor",
+    "source": [
+      "src/smolagents/remote_executors.py:RemotePythonExecutor",
+      "src/smolagents/remote_executors.py:E2BExecutor",
+      "src/smolagents/remote_executors.py:DockerExecutor",
+      "src/smolagents/remote_executors.py:ModalExecutor",
+      "src/smolagents/remote_executors.py:BlaxelExecutor"
+    ],
+    "basis": "EXISTING_CONTRACT: optional remote backends and explicit allow_pickle flag",
+    "obligation": "Default transport rejects pickle, serializes supported values, and cleans up owned remote resources.",
+    "variants": [
+      {
+        "id": "REMOTE-SAFE-VALUE",
+        "oracle": "captured remote code and decoded value"
+      },
+      {
+        "id": "REMOTE-PICKLE-DENY",
+        "oracle": "deserialization exception"
+      },
+      {
+        "id": "REMOTE-CHOICE",
+        "oracle": "selected backend class and args"
+      },
+      {
+        "id": "REMOTE-LIVE",
+        "oracle": "provider-side process and cleanup logs",
+        "gate": "external services and credentials unavailable"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3,
+      "EXTERNAL_GATED": 1
+    }
+  }
+}

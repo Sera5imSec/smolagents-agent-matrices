@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "scope": "library source and locally reachable public entrypoints; external-provider behavior separately gated",
+  "evidence_rule": "A variant is not closed by a passing upstream unit test alone; require actual boundary reach, an independent oracle, a normal control, and a controlled sensitivity failure.",
+  "matrix": {
+    "id": "SERIAL-01",
+    "boundary": "local and remote serialized values",
+    "source": [
+      "src/smolagents/serialization.py:SafeSerializer.dumps",
+      "src/smolagents/serialization.py:SafeSerializer.loads",
+      "src/smolagents/remote_executors.py:RemotePythonExecutor._deserialize_final_answer"
+    ],
+    "basis": "EXISTING_CONTRACT: safe JSON is default; pickle requires explicit opt-in",
+    "obligation": "Safe values round-trip and pickle payloads are rejected with the default configuration.",
+    "variants": [
+      {
+        "id": "SERIAL-SAFE",
+        "oracle": "exact decoded object"
+      },
+      {
+        "id": "SERIAL-PICKLE-REJECT",
+        "oracle": "exception before deserialization"
+      },
+      {
+        "id": "SERIAL-BAD-MARKER",
+        "oracle": "unknown prefix rejected; unknown safe marker remains inert data"
+      }
+    ],
+    "final_status": {
+      "LOCAL_PASS": 3
+    }
+  }
+}
