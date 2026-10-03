@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "package_type": "matrix-only portfolio record",
+  "target": {
+    "project": "huggingface/smolagents",
+    "release": "v1.26.0",
+    "commit": "12c1bc820eca50ace6f80a21d90426d41d74f845"
+  },
+  "matrix_count": 17,
+  "variant_count": 62,
+  "frozen_summary": {
+    "LOCAL_PASS": 55,
+    "LOCAL_LIVE_PASS": 3,
+    "LOCAL_DEVIATION": 1,
+    "EXTERNAL_GATED": 2,
+    "SEMANTIC_HOLD": 1
+  },
+  "advisory_status": {
+    "cve": "not assigned",
+    "ghsa": "not assigned",
+    "external_submission": "not submitted",
+    "post_matrix_private_finding": {
+      "id": "SMOL-GRADIO-SESSION-001",
+      "title": "GradioUI shares CodeAgent state across client sessions when reset_agent_memory=True",
+      "origin": {
+        "matrix": "STATE-01",
+        "focused_variant": "STATE-RESET",
+        "entrypoint_validation": "GRADIO-RESET-CROSS-SESSION"
+      },
+      "classification": "CWE-488",
+      "suggested_severity": "Moderate (CVSS 4.3; maintainer decides final severity)",
+      "status": "private maintainer triage ready; report not submitted"
+    },
+    "visibility": "local private staging"
+  }
+}

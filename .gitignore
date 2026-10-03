@@ -1,0 +1,9 @@
+# Keep private evidence out of the matrix-only repository.
+private/
+reports/
+poc/
+raw/
+*.log
+*.har
+.env
+.env.*
