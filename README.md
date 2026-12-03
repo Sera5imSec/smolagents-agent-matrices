@@ -18,6 +18,12 @@ changes are excluded.
 - Excluded: real-provider behavior, remote executor services, and any claim
   about a deployed multi-user product
 
+## Boundary graph
+
+![smolagents boundary graph](assets/boundary-matrix-graph.png)
+
+The 17 large nodes are the published boundary matrices, each labeled with its exact variant count. Each blue dot is one of the 62 published variant identifiers, without an individual label on the image. The catalog does not classify every variant as positive or negative, so the graph does not assign those colors. Gray links show adjacent boundaries. See the [matrix catalog](#matrix-catalog) for individual files and local evidence statuses.
+
 ## Route architecture
 
 ```mermaid
